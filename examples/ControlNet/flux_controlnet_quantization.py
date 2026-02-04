@@ -30,7 +30,7 @@ def example_1():
             model_path="models/ControlNet/jasperai/Flux.1-dev-Controlnet-Upscaler/diffusion_pytorch_model.safetensors",
             scale=0.7
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:
@@ -79,7 +79,7 @@ def example_2():
             model_path="models/ControlNet/jasperai/Flux.1-dev-Controlnet-Upscaler/diffusion_pytorch_model.safetensors",
             scale=0.7
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:
@@ -131,7 +131,7 @@ def example_3():
             model_path="models/ControlNet/InstantX/FLUX.1-dev-Controlnet-Union-alpha/diffusion_pytorch_model.safetensors",
             scale=0.3
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:
@@ -182,7 +182,7 @@ def example_4():
             model_path="models/ControlNet/InstantX/FLUX.1-dev-Controlnet-Union-alpha/diffusion_pytorch_model.safetensors",
             scale=0.3
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:
@@ -229,7 +229,7 @@ def example_5():
             model_path="models/ControlNet/alimama-creative/FLUX.1-dev-Controlnet-Inpainting-Beta/diffusion_pytorch_model.safetensors",
             scale=0.9
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:
@@ -291,7 +291,7 @@ def example_6():
             model_path="models/ControlNet/jasperai/Flux.1-dev-Controlnet-Surface-Normals/diffusion_pytorch_model.safetensors",
             scale=0.6
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:
@@ -354,7 +354,7 @@ def example_7():
             model_path="models/ControlNet/InstantX/FLUX.1-dev-Controlnet-Union-alpha/diffusion_pytorch_model.safetensors",
             scale=0.5
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:
@@ -407,7 +407,7 @@ def example_7():
             model_path="models/ControlNet/jasperai/Flux.1-dev-Controlnet-Upscaler/diffusion_pytorch_model.safetensors",
             scale=0.7
         ),
-    ],device="cuda")
+    ],device="musa")
     pipe.enable_cpu_offload()
     pipe.dit.quantize()
     for model in pipe.controlnet.models:

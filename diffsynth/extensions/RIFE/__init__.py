@@ -117,7 +117,7 @@ class IFNetStateDictConverter:
 
 
 class RIFEInterpolater:
-    def __init__(self, model, device="cuda"):
+    def __init__(self, model, device="musa"):
         self.model = model
         self.device = device
         # IFNet only does not support float16
@@ -198,7 +198,7 @@ class RIFEInterpolater:
 
 
 class RIFESmoother(RIFEInterpolater):
-    def __init__(self, model, device="cuda"):
+    def __init__(self, model, device="musa"):
         super(RIFESmoother, self).__init__(model, device=device)
 
     @staticmethod

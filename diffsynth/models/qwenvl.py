@@ -2,7 +2,7 @@ import torch
 
 
 class Qwen25VL_7b_Embedder(torch.nn.Module):
-    def __init__(self, model_path, max_length=640, dtype=torch.bfloat16, device="cuda"):
+    def __init__(self, model_path, max_length=640, dtype=torch.bfloat16, device="musa"):
         super(Qwen25VL_7b_Embedder, self).__init__()
         self.max_length = max_length
         self.dtype = dtype
@@ -13,7 +13,7 @@ class Qwen25VL_7b_Embedder(torch.nn.Module):
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
             model_path,
             torch_dtype=dtype,
-        ).to(torch.cuda.current_device())
+        ).to(torch.musa.current_device())
 
         self.model.requires_grad_(False)
         self.processor = AutoProcessor.from_pretrained(
@@ -32,7 +32,7 @@ User Prompt:'''
         self.prefix = Qwen25VL_7b_PREFIX
         
     @staticmethod
-    def from_pretrained(path, torch_dtype=torch.bfloat16, device="cuda"):
+    def from_pretrained(path, torch_dtype=torch.bfloat16, device="musa"):
         return Qwen25VL_7b_Embedder(path, dtype=torch_dtype, device=device)
 
     def forward(self, caption, ref_images):
@@ -42,20 +42,20 @@ User Prompt:'''
             self.max_length,
             self.model.config.hidden_size,
             dtype=torch.bfloat16,
-            device=torch.cuda.current_device(),
+            device=torch.musa.current_device(),
         )
         hidden_states = torch.zeros(
             len(text_list),
             self.max_length,
             self.model.config.hidden_size,
             dtype=torch.bfloat16,
-            device=torch.cuda.current_device(),
+            device=torch.musa.current_device(),
         )
         masks = torch.zeros(
             len(text_list),
             self.max_length,
             dtype=torch.long,
-            device=torch.cuda.current_device(),
+            device=torch.musa.current_device(),
         )
         input_ids_list = []
         attention_mask_list = []
@@ -133,7 +133,7 @@ User Prompt:'''
                 else:
                     token_list.append(token_each)
 
-            new_txt_ids = torch.cat(token_list, dim=1).to("cuda")
+            new_txt_ids = torch.cat(token_list, dim=1).to("musa")
 
             new_txt_ids = new_txt_ids.to(old_inputs_ids.device)
 
@@ -142,14 +142,14 @@ User Prompt:'''
             inputs.input_ids = (
                 torch.cat([old_inputs_ids[0, :idx1], new_txt_ids[0, idx2:]], dim=0)
                 .unsqueeze(0)
-                .to("cuda")
+                .to("musa")
             )
-            inputs.attention_mask = (inputs.input_ids > 0).long().to("cuda")
+            inputs.attention_mask = (inputs.input_ids > 0).long().to("musa")
             outputs = self.model(
                 input_ids=inputs.input_ids,
                 attention_mask=inputs.attention_mask,
-                pixel_values=inputs.pixel_values.to("cuda"),
-                image_grid_thw=inputs.image_grid_thw.to("cuda"),
+                pixel_values=inputs.pixel_values.to("musa"),
+                image_grid_thw=inputs.image_grid_thw.to("musa"),
                 output_hidden_states=True,
             )
 
@@ -162,7 +162,7 @@ User Prompt:'''
             masks[idx, : min(self.max_length, emb.shape[1] - 217)] = torch.ones(
                 (min(self.max_length, emb.shape[1] - 217)),
                 dtype=torch.long,
-                device=torch.cuda.current_device(),
+                device=torch.musa.current_device(),
             )
 
         return embs, masks

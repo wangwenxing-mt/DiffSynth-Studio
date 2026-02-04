@@ -66,35 +66,67 @@ def modulate(x: torch.Tensor, shift: torch.Tensor, scale: torch.Tensor):
 
 
 def sinusoidal_embedding_1d(dim, position):
-    sinusoid = torch.outer(position.type(torch.float64), torch.pow(
-        10000, -torch.arange(dim//2, dtype=torch.float64, device=position.device).div(dim//2)))
+    sinusoid = torch.outer(position.type(torch.float), torch.pow(
+        10000, -torch.arange(dim//2, dtype=torch.float, device=position.device).div(dim//2)))
     x = torch.cat([torch.cos(sinusoid), torch.sin(sinusoid)], dim=1)
     return x.to(position.dtype)
 
 
 def precompute_freqs_cis_3d(dim: int, end: int = 1024, theta: float = 10000.0):
     # 3d rope precompute
-    f_freqs_cis = precompute_freqs_cis(dim - 2 * (dim // 3), end, theta)
-    h_freqs_cis = precompute_freqs_cis(dim // 3, end, theta)
-    w_freqs_cis = precompute_freqs_cis(dim // 3, end, theta)
+    # dim is head_dim; compute number of frequency pairs and split them among f/h/w
+    pair_total = dim // 2
+    p_h = pair_total // 3
+    p_w = pair_total // 3
+    p_f = pair_total - p_h - p_w
+    f_freqs_cis = precompute_freqs_cis(p_f * 2, end, theta)
+    h_freqs_cis = precompute_freqs_cis(p_h * 2, end, theta)
+    w_freqs_cis = precompute_freqs_cis(p_w * 2, end, theta)
     return f_freqs_cis, h_freqs_cis, w_freqs_cis
 
 
 def precompute_freqs_cis(dim: int, end: int = 1024, theta: float = 10000.0):
-    # 1d rope precompute
+    # 1d rope precompute (using real numbers instead of complex)
     freqs = 1.0 / (theta ** (torch.arange(0, dim, 2)
-                   [: (dim // 2)].double() / dim))
+                   [: (dim // 2)] / dim))
     freqs = torch.outer(torch.arange(end, device=freqs.device), freqs)
-    freqs_cis = torch.polar(torch.ones_like(freqs), freqs)  # complex64
+    # Store as [cos(freqs), sin(freqs)] pairs instead of complex numbers
+    freqs_cos = torch.cos(freqs)
+    freqs_sin = torch.sin(freqs)
+    freqs_cis = torch.stack([freqs_cos, freqs_sin], dim=-1)  # shape: (end, dim//2, 2)
     return freqs_cis
 
 
 def rope_apply(x, freqs, num_heads):
+    # Apply RoPE using real-valued rotation matrices (no complex numbers)
     x = rearrange(x, "b s (n d) -> b s n d", n=num_heads)
-    x_out = torch.view_as_complex(x.to(torch.float64).reshape(
-        x.shape[0], x.shape[1], x.shape[2], -1, 2))
-    x_out = torch.view_as_real(x_out * freqs).flatten(2)
-    return x_out.to(x.dtype)
+    # x shape: (batch, seq, num_heads, head_dim)
+
+    # Normalize freqs layout: accept either (seq, head_dim//2, 2) or flattened (seq, 1, head_dim)
+    # and reshape to (seq, head_dim//2, 2)
+    seq = x.shape[1]
+    head_dim = x.shape[3]
+    freq_pairs = head_dim // 2
+    freqs = freqs.reshape(freqs.shape[0], -1, 2)
+
+    # Split x into pairs for rotation
+    x_pairs = x.reshape(x.shape[0], x.shape[1], x.shape[2], -1, 2)
+    # x_pairs shape: (batch, seq, num_heads, head_dim//2, 2)
+
+    # Apply rotation: [x, y] * [cos, sin] = [x*cos - y*sin, x*sin + y*cos]
+    cos = freqs[..., 0]  # (seq, head_dim//2)
+    sin = freqs[..., 1]  # (seq, head_dim//2)
+
+    # Ensure dtype and device match and expand for broadcasting: (seq, head_dim//2) -> (1, seq, 1, head_dim//2)
+    cos = cos.to(dtype=x_pairs.dtype, device=x_pairs.device).unsqueeze(0).unsqueeze(2)
+    sin = sin.to(dtype=x_pairs.dtype, device=x_pairs.device).unsqueeze(0).unsqueeze(2)
+
+    x_rot = torch.empty_like(x_pairs)
+    x_rot[..., 0] = x_pairs[..., 0] * cos - x_pairs[..., 1] * sin
+    x_rot[..., 1] = x_pairs[..., 0] * sin + x_pairs[..., 1] * cos
+
+    x_out = x_rot.flatten(3)
+    return rearrange(x_out, "b s n d -> b s (n d)")
 
 
 class RMSNorm(nn.Module):

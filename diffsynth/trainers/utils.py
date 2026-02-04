@@ -389,6 +389,7 @@ class DiffusionTrainingModule(torch.nn.Module):
         if lora_alpha is None:
             lora_alpha = lora_rank
         lora_config = LoraConfig(r=lora_rank, lora_alpha=lora_alpha, target_modules=target_modules)
+
         model = inject_adapter_in_model(lora_config, model)
         if upcast_dtype is not None:
             for param in model.parameters():
@@ -454,7 +455,6 @@ class DiffusionTrainingModule(torch.nn.Module):
         
         # Freeze untrainable models
         pipe.freeze_except([] if trainable_models is None else trainable_models.split(","))
-        
         # Enable FP8 if pipeline supports
         if enable_fp8_training and hasattr(pipe, "_enable_fp8_lora_training"):
             pipe._enable_fp8_lora_training(torch.float8_e4m3fn)
@@ -557,6 +557,7 @@ def launch_training_task(
                     loss = model({}, inputs=data)
                 else:
                     loss = model(data)
+                # print(f"===== Epoch {epoch_id} Step {model_logger.num_steps+1} Loss: {loss.item()} Loss dtype: {loss.dtype} =====")
                 accelerator.backward(loss)
                 optimizer.step()
                 model_logger.on_step_end(accelerator, model, save_steps)

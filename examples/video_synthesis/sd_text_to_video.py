@@ -8,7 +8,7 @@ import torch
 download_models(["DreamShaper_8", "AnimateDiff_v2"])
 
 # Load models
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models([
     "models/stable_diffusion/dreamshaper_8.safetensors",
     "models/AnimateDiff/mm_sd_v15_v2.ckpt",

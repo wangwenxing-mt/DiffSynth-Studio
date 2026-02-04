@@ -5,7 +5,7 @@ import torch
 
 pipe = QwenImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="Qwen/Qwen-Image", origin_file_pattern="transformer/diffusion_pytorch_model*.safetensors"),
         ModelConfig(model_id="Qwen/Qwen-Image", origin_file_pattern="text_encoder/model*.safetensors"),

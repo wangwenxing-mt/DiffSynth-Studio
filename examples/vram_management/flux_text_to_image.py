@@ -12,7 +12,7 @@ model_manager = ModelManager(
     torch_dtype=torch.float8_e4m3fn,
     device="cpu"
 )
-pipe = FluxImagePipeline.from_model_manager(model_manager, torch_dtype=torch.bfloat16, device="cuda")
+pipe = FluxImagePipeline.from_model_manager(model_manager, torch_dtype=torch.bfloat16, device="musa")
 
 # Enable VRAM management
 # `num_persistent_param_in_dit` indicates the number of parameters that reside persistently in VRAM within the DiT model.

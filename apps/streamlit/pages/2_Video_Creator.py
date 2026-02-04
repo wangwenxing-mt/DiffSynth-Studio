@@ -24,7 +24,7 @@ config = {
     "models": {
         "model_list": [],
         "textual_inversion_folder": "models/textual_inversion",
-        "device": "cuda",
+        "device": "musa",
         "lora_alphas": [],
         "controlnet_units": []
     },

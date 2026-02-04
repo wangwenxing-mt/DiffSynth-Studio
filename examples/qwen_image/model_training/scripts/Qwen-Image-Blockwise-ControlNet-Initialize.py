@@ -5,7 +5,7 @@ import torch
 from safetensors.torch import save_file
 
 
-controlnet = QwenImageBlockWiseControlNet().to(dtype=torch.bfloat16, device="cuda")
+controlnet = QwenImageBlockWiseControlNet().to(dtype=torch.bfloat16, device="musa")
 controlnet.init_weight()
 state_dict_controlnet = controlnet.state_dict()
 

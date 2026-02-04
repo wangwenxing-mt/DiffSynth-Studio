@@ -3,7 +3,7 @@ from diffsynth import ModelManager, FluxImagePipeline, download_models
 
 
 download_models(["FLUX.1-dev"])
-model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa")
 model_manager.load_models([
     "models/FLUX/FLUX.1-dev/text_encoder/model.safetensors",
     "models/FLUX/FLUX.1-dev/text_encoder_2",

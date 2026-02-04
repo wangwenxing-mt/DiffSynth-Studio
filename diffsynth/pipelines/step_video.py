@@ -19,7 +19,7 @@ from ..models.stepvideo_vae import CausalConv, CausalConvAfterNorm, Upsample2D, 
 
 class StepVideoPipeline(BasePipeline):
 
-    def __init__(self, device="cuda", torch_dtype=torch.float16):
+    def __init__(self, device="musa", torch_dtype=torch.float16):
         super().__init__(device=device, torch_dtype=torch_dtype)
         self.scheduler = FlowMatchScheduler(sigma_min=0.0, extra_one_step=True, shift=13.0, reverse_sigmas=True, num_train_timesteps=1)
         self.prompter = StepVideoPrompter()

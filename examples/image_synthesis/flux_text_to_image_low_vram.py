@@ -18,7 +18,7 @@ model_manager.load_models(
     torch_dtype=torch.float8_e4m3fn # Load the DiT model in FP8 format.
 )
 
-pipe = FluxImagePipeline.from_model_manager(model_manager, device="cuda")
+pipe = FluxImagePipeline.from_model_manager(model_manager, device="musa")
 pipe.enable_cpu_offload()
 pipe.dit.quantize()
 

@@ -67,7 +67,7 @@ class SD3Prompter(BasePrompter):
         self,
         prompt,
         positive=True,
-        device="cuda",
+        device="musa",
         t5_sequence_length=77,
     ):
         prompt = self.process_prompt(prompt, positive=positive)

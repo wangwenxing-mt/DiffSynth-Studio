@@ -12,7 +12,7 @@ prompt = "cloud, wind"
 torch.manual_seed(0)
 
 # 1. Text-to-image using SD-XL
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models(["models/stable_diffusion_xl/sd_xl_base_1.0.safetensors"])
 pipe = SDXLImagePipeline.from_model_manager(model_manager)
 image = pipe(

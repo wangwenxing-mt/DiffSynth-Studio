@@ -140,7 +140,7 @@ class ModelDetectorTemplate:
     def match(self, file_path="", state_dict={}):
         return False
     
-    def load(self, file_path="", state_dict={}, device="cuda", torch_dtype=torch.float16, **kwargs):
+    def load(self, file_path="", state_dict={}, device="musa", torch_dtype=torch.float16, **kwargs):
         return [], []
     
 
@@ -173,7 +173,7 @@ class ModelDetectorFromSingleFile:
         return False
 
 
-    def load(self, file_path="", state_dict={}, device="cuda", torch_dtype=torch.float16, **kwargs):
+    def load(self, file_path="", state_dict={}, device="musa", torch_dtype=torch.float16, **kwargs):
         if len(state_dict) == 0:
             state_dict = load_state_dict(file_path)
 
@@ -213,7 +213,7 @@ class ModelDetectorFromSplitedSingleFile(ModelDetectorFromSingleFile):
         return False
 
 
-    def load(self, file_path="", state_dict={}, device="cuda", torch_dtype=torch.float16, **kwargs):
+    def load(self, file_path="", state_dict={}, device="musa", torch_dtype=torch.float16, **kwargs):
         # Split the state_dict and load from each component
         splited_state_dict = split_state_dict_with_prefix(state_dict)
         valid_state_dict = {}
@@ -257,7 +257,7 @@ class ModelDetectorFromHuggingfaceFolder:
         return True
 
 
-    def load(self, file_path="", state_dict={}, device="cuda", torch_dtype=torch.float16, **kwargs):
+    def load(self, file_path="", state_dict={}, device="musa", torch_dtype=torch.float16, **kwargs):
         with open(os.path.join(file_path, "config.json"), "r") as f:
             config = json.load(f)
         loaded_model_names, loaded_models = [], []
@@ -296,7 +296,7 @@ class ModelDetectorFromPatchedSingleFile:
         return False
 
 
-    def load(self, file_path="", state_dict={}, device="cuda", torch_dtype=torch.float16, model_manager=None, **kwargs):
+    def load(self, file_path="", state_dict={}, device="musa", torch_dtype=torch.float16, model_manager=None, **kwargs):
         if len(state_dict) == 0:
             state_dict = load_state_dict(file_path)
 
@@ -317,7 +317,7 @@ class ModelManager:
     def __init__(
         self,
         torch_dtype=torch.float16,
-        device="cuda",
+        device="musa",
         model_id_list: List[Preset_model_id] = [],
         downloading_priority: List[Preset_model_website] = ["ModelScope", "HuggingFace"],
         file_path_list: List[str] = [],

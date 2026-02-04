@@ -19,7 +19,7 @@ from ..vram_management import enable_vram_management, AutoWrappedModule, AutoWra
 
 class FluxImagePipeline(BasePipeline):
 
-    def __init__(self, device="cuda", torch_dtype=torch.float16):
+    def __init__(self, device="musa", torch_dtype=torch.float16):
         super().__init__(device=device, torch_dtype=torch_dtype, height_division_factor=16, width_division_factor=16)
         self.scheduler = FlowMatchScheduler()
         self.prompter = FluxPrompter()
@@ -89,7 +89,7 @@ class FluxImagePipeline(BasePipeline):
                     offload_dtype=dtype,
                     offload_device="cpu",
                     onload_dtype=dtype,
-                    onload_device="cuda",
+                    onload_device="musa",
                     computation_dtype=self.torch_dtype,
                     computation_device=self.device,
                 ),
@@ -559,17 +559,17 @@ class FluxImagePipeline(BasePipeline):
     
     
 class InfinitYou:
-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16):
+    def __init__(self, device="musa", torch_dtype=torch.bfloat16):
         from facexlib.recognition import init_recognition_model
         from insightface.app import FaceAnalysis
         self.device = device
         self.torch_dtype = torch_dtype
         insightface_root_path = 'models/InfiniteYou/insightface'
-        self.app_640 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+        self.app_640 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['MUSAExecutionProvider', 'CPUExecutionProvider'])
         self.app_640.prepare(ctx_id=0, det_size=(640, 640))
-        self.app_320 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+        self.app_320 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['MUSAExecutionProvider', 'CPUExecutionProvider'])
         self.app_320.prepare(ctx_id=0, det_size=(320, 320))
-        self.app_160 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+        self.app_160 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['MUSAExecutionProvider', 'CPUExecutionProvider'])
         self.app_160.prepare(ctx_id=0, det_size=(160, 160))
         self.arcface_model = init_recognition_model('arcface', device=self.device)
         

@@ -6,7 +6,7 @@ import torch
 
 
 # download and load model
-model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda", model_id_list=["FLUX.1-dev", "InstantX/FLUX.1-dev-IP-Adapter"])
+model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa", model_id_list=["FLUX.1-dev", "InstantX/FLUX.1-dev-IP-Adapter"])
 model_manager.load_lora(
     download_customized_models(
         model_id="DiffSynth-Studio/Eligen",

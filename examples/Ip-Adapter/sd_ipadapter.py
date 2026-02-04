@@ -10,7 +10,7 @@ import torch
 download_models(["AingDiffusion_v12", "IP-Adapter-SD", "TextualInversion_VeryBadImageNegative_v1.3"])
 
 # Load models
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models([
     "models/stable_diffusion/aingdiffusion_v12.safetensors",
     "models/IpAdapter/stable_diffusion/image_encoder/model.safetensors",

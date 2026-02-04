@@ -141,7 +141,7 @@ def download_preference_model(model_name: preference_model_id, cache_dir="models
     return load_path
 
 
-def load_preference_model(model_name: preference_model_id, device = "cuda", path = None):
+def load_preference_model(model_name: preference_model_id, device = "musa", path = None):
     model_class = model_dict[model_name]["model_class"]
     extra_kwargs = model_dict[model_name].get("extra_kwargs", {})
     preference_model = model_class(device=device, path=path, **extra_kwargs)

@@ -7,7 +7,7 @@ import torch
 # `models/AnimateDiff/mm_sdxl_v10_beta.ckpt`: [link](https://huggingface.co/guoyww/animatediff/resolve/main/mm_sdxl_v10_beta.ckpt)
 download_models(["StableDiffusionXL_v1", "AnimateDiff_xl_beta"])
 
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models([
     "models/stable_diffusion_xl/sd_xl_base_1.0.safetensors",
     "models/AnimateDiff/mm_sdxl_v10_beta.ckpt"

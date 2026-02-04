@@ -39,7 +39,7 @@ class CogPrompter(BasePrompter):
         self,
         prompt,
         positive=True,
-        device="cuda"
+        device="musa"
     ):
         prompt = self.process_prompt(prompt, positive=positive)
         prompt_emb = self.encode_prompt_using_t5(prompt, self.text_encoder, self.tokenizer, 226, device)

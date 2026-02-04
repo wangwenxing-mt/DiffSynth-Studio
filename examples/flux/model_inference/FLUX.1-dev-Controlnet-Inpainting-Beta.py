@@ -6,7 +6,7 @@ from PIL import Image
 
 pipe = FluxImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="flux1-dev.safetensors"),
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="text_encoder/model.safetensors"),
@@ -19,7 +19,7 @@ pipe = FluxImagePipeline.from_pretrained(
 image_1 = pipe(
     prompt="a cat sitting on a chair",
     height=1024, width=1024,
-    seed=8, rand_device="cuda",
+    seed=8, rand_device="musa",
 )
 image_1.save("image_1.jpg")
 
@@ -32,6 +32,6 @@ image_2 = pipe(
     prompt="a cat sitting on a chair, wearing sunglasses",
     controlnet_inputs=[ControlNetInput(image=image_1, inpaint_mask=mask, scale=0.9)],
     height=1024, width=1024,
-    seed=9, rand_device="cuda",
+    seed=9, rand_device="musa",
 )
 image_2.save("image_2.jpg")

@@ -346,7 +346,7 @@ class KolorsPrompter(BasePrompter):
         clip_skip=1,
         clip_skip_2=2,
         positive=True,
-        device="cuda"
+        device="musa"
     ):
         prompt = self.process_prompt(prompt, positive=positive)
         prompt_emb, pooled_prompt_emb = self.encode_prompt_using_ChatGLM(prompt, self.text_encoder, self.tokenizer, 256, clip_skip_2, device)

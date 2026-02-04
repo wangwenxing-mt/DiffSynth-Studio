@@ -13,7 +13,7 @@ model_manager.load_models(
         "models/HunyuanVideoI2V/transformers/mp_rank_00_model_states.pt"
     ],
     torch_dtype=torch.bfloat16,
-    device="cuda"
+    device="musa"
 )
 
 # The other modules are loaded in float16.
@@ -24,12 +24,12 @@ model_manager.load_models(
         'models/HunyuanVideoI2V/vae/pytorch_model.pt'
     ],
     torch_dtype=torch.float16,
-    device="cuda"
+    device="musa"
 )
-# The computation device is "cuda".
+# The computation device is "musa".
 pipe = HunyuanVideoPipeline.from_model_manager(model_manager,
                                                torch_dtype=torch.bfloat16,
-                                               device="cuda",
+                                               device="musa",
                                                enable_vram_management=False)
 # Although you have enough VRAM, we still recommend you to enable offload.
 pipe.enable_cpu_offload()

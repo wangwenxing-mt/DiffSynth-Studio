@@ -32,7 +32,7 @@ def generate_image():
     # Load models
     os.environ["TOKENIZERS_PARALLELISM"] = "True"
     download_models(["HunyuanDiT"])
-    model_manager = ModelManager(torch_dtype=torch.float16, device="cuda",
+    model_manager = ModelManager(torch_dtype=torch.float16, device="musa",
                                  file_path_list=[
                                      "models/HunyuanDiT/t2i/clip_text_encoder/pytorch_model.bin",
                                      "models/HunyuanDiT/t2i/mt5/pytorch_model.bin",
@@ -55,7 +55,7 @@ def generate_image():
 def generate_video(image):
     # Load models
     download_models(["stable-video-diffusion-img2vid-xt", "ExVideo-SVD-128f-v1"])
-    model_manager = ModelManager(torch_dtype=torch.float16, device="cuda",
+    model_manager = ModelManager(torch_dtype=torch.float16, device="musa",
                                  file_path_list=[
                                      "models/stable_video_diffusion/svd_xt.safetensors",
                                      "models/stable_video_diffusion/model.fp16.safetensors",
@@ -78,7 +78,7 @@ def generate_video(image):
 def upscale_video(image, video):
     # Load models
     download_models(["stable-video-diffusion-img2vid-xt", "ExVideo-SVD-128f-v1"])
-    model_manager = ModelManager(torch_dtype=torch.float16, device="cuda",
+    model_manager = ModelManager(torch_dtype=torch.float16, device="musa",
                                  file_path_list=[
                                      "models/stable_video_diffusion/svd_xt.safetensors",
                                      "models/stable_video_diffusion/model.fp16.safetensors",

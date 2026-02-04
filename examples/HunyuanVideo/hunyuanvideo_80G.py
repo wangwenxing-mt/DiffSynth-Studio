@@ -1,5 +1,5 @@
 import torch
-torch.cuda.set_per_process_memory_fraction(1.0, 0)
+torch.musa.set_per_process_memory_fraction(1.0, 0)
 from diffsynth import ModelManager, HunyuanVideoPipeline, download_models, save_video
 
 
@@ -12,7 +12,7 @@ model_manager.load_models(
         "models/HunyuanVideo/transformers/mp_rank_00_model_states.pt"
     ],
     torch_dtype=torch.bfloat16, # you can use torch_dtype=torch.float8_e4m3fn to enable quantization.
-    device="cuda"
+    device="musa"
 )
 
 # The other modules are loaded in float16.
@@ -23,17 +23,17 @@ model_manager.load_models(
         "models/HunyuanVideo/vae/pytorch_model.pt",
     ],
     torch_dtype=torch.float16,
-    device="cuda"
+    device="musa"
 )
 
 # We support LoRA inference. You can use the following code to load your LoRA model.
 # model_manager.load_lora("models/lora/xxx.safetensors", lora_alpha=1.0)
 
-# The computation device is "cuda".
+# The computation device is "musa".
 pipe = HunyuanVideoPipeline.from_model_manager(
     model_manager,
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     enable_vram_management=False
 )
 # Although you have enough VRAM, we still recommend you to enable offload.

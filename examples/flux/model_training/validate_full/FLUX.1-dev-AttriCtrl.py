@@ -5,7 +5,7 @@ from diffsynth import load_state_dict
 
 pipe = FluxImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="flux1-dev.safetensors"),
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="text_encoder/model.safetensors"),
@@ -17,5 +17,5 @@ pipe = FluxImagePipeline.from_pretrained(
 state_dict = load_state_dict("models/train/FLUX.1-dev-AttriCtrl_full/epoch-0.safetensors")
 pipe.value_controller.encoders[0].load_state_dict(state_dict)
 
-image = pipe(prompt="a cat", seed=0, value_controller_inputs=0.1, rand_device="cuda")
+image = pipe(prompt="a cat", seed=0, value_controller_inputs=0.1, rand_device="musa")
 image.save("image_FLUX.1-dev-AttriCtrl_full.jpg")

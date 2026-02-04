@@ -36,7 +36,7 @@ class SDXLPrompter(BasePrompter):
         clip_skip=1,
         clip_skip_2=2,
         positive=True,
-        device="cuda"
+        device="musa"
     ):
         prompt = self.process_prompt(prompt, positive=positive)
         

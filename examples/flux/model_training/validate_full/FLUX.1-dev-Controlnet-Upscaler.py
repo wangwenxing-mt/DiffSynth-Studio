@@ -6,7 +6,7 @@ from PIL import Image
 
 pipe = FluxImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="flux1-dev.safetensors"),
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="text_encoder/model.safetensors"),
@@ -25,6 +25,6 @@ image = pipe(
         scale=0.9
     )],
     height=768, width=768,
-    seed=0, rand_device="cuda",
+    seed=0, rand_device="musa",
 )
 image.save("image_FLUX.1-dev-Controlnet-Upscaler_full.jpg")

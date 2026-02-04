@@ -7,7 +7,7 @@ import torch
 download_models(["InstantX/FLUX.1-dev-IP-Adapter", "FLUX.1-dev"])
 
 # Load models
-model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa")
 model_manager.load_models([
     "models/IpAdapter/InstantX/FLUX.1-dev-IP-Adapter/ip-adapter.bin",
     "models/IpAdapter/InstantX/FLUX.1-dev-IP-Adapter/image_encoder",

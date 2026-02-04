@@ -10,7 +10,7 @@ from PIL import Image
 download_models(["BluePencilXL_v200", "IP-Adapter-SDXL"])
 
 # Load models
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models([
     "models/stable_diffusion_xl/bluePencilXL_v200.safetensors",
     "models/IpAdapter/stable_diffusion_xl/image_encoder/model.safetensors",

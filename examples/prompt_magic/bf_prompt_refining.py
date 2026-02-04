@@ -9,7 +9,7 @@ import torch
 download_models(["StableDiffusionXL_v1", "BeautifulPrompt", "opus-mt-zh-en"])
 
 # Load models
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models([
     "models/stable_diffusion_xl/sd_xl_base_1.0.safetensors",
     "models/BeautifulPrompt/pai-bloom-1b1-text2prompt-sd",

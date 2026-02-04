@@ -7,7 +7,7 @@ from torchvision.transforms import GaussianBlur
 
 class BasePipeline(torch.nn.Module):
 
-    def __init__(self, device="cuda", torch_dtype=torch.float16, height_division_factor=64, width_division_factor=64):
+    def __init__(self, device="musa", torch_dtype=torch.float16, height_division_factor=64, width_division_factor=64):
         super().__init__()
         self.device = device
         self.torch_dtype = torch_dtype
@@ -117,8 +117,8 @@ class BasePipeline(torch.nn.Module):
                             module.onload()
                 else:
                     model.to(self.device)
-        # fresh the cuda cache
-        torch.cuda.empty_cache()
+        # fresh the musa cache
+        torch.musa.empty_cache()
 
     
     def generate_noise(self, shape, seed=None, device="cpu", dtype=torch.float16):

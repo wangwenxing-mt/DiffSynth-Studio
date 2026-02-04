@@ -10,7 +10,7 @@ if importlib.util.find_spec("insightface") is None:
     raise ImportError("You are using InifiniteYou. It depends on insightface, which is not installed. Please install it with `pip install insightface`.")
 
 download_models(["InfiniteYou"])
-model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda", model_id_list=["FLUX.1-dev"])
+model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa", model_id_list=["FLUX.1-dev"])
 model_manager.load_models([
     [
         "models/InfiniteYou/InfuseNetModel/diffusion_pytorch_model-00001-of-00002.safetensors",

@@ -34,7 +34,7 @@ model_manager.load_models(
     ["models/stepfun-ai/stepvideo-t2v/vae/vae_v2.safetensors"],
     torch_dtype=torch.bfloat16, device="cpu"
 )
-pipe = StepVideoPipeline.from_model_manager(model_manager, torch_dtype=torch.bfloat16, device="cuda")
+pipe = StepVideoPipeline.from_model_manager(model_manager, torch_dtype=torch.bfloat16, device="musa")
 
 # Enable VRAM management
 # This model requires 24G VRAM.

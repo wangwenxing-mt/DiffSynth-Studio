@@ -27,7 +27,7 @@ config = {
             "models/ControlNet/control_v11p_sd15_lineart.pth"
         ],
         "textual_inversion_folder": "models/textual_inversion",
-        "device": "cuda",
+        "device": "musa",
         "lora_alphas": [],
         "controlnet_units": [
             {

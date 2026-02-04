@@ -6,7 +6,7 @@ from PIL import Image
 
 pipe = FluxImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="Qwen/Qwen2.5-VL-7B-Instruct"),
         ModelConfig(model_id="stepfun-ai/Step1X-Edit", origin_file_pattern="step1x-edit-i1258.safetensors"),

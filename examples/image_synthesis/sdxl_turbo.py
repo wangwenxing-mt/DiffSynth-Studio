@@ -7,7 +7,7 @@ import torch
 download_models(["StableDiffusionXL_Turbo"])
 
 # Load models
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models(["models/stable_diffusion_xl_turbo/sd_xl_turbo_1.0_fp16.safetensors"])
 pipe = SDXLImagePipeline.from_model_manager(model_manager)
 

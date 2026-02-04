@@ -5,7 +5,7 @@ import torch
 
 def run_kolors_with_controlnet():
     download_models(["Kolors", "ControlNet_union_sdxl_promax"])
-    model_manager = ModelManager(torch_dtype=torch.float16, device="cuda",
+    model_manager = ModelManager(torch_dtype=torch.float16, device="musa",
                                 file_path_list=[
                                     "models/kolors/Kolors/text_encoder",
                                     "models/kolors/Kolors/unet/diffusion_pytorch_model.safetensors",
@@ -44,7 +44,7 @@ def run_kolors_with_controlnet():
 
 def run_kolors_with_lora():
     download_models(["Kolors", "SDXL_lora_zyd232_ChineseInkStyle_SDXL_v1_0"])
-    model_manager = ModelManager(torch_dtype=torch.float16, device="cuda",
+    model_manager = ModelManager(torch_dtype=torch.float16, device="musa",
                                 file_path_list=[
                                     "models/kolors/Kolors/text_encoder",
                                     "models/kolors/Kolors/unet/diffusion_pytorch_model.safetensors",

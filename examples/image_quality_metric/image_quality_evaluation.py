@@ -13,7 +13,7 @@ dataset_snapshot_download(
 # Parameters
 prompt = "an orange cat"
 image = Image.open("data/examples/ImageQualityMetric/image.jpg")
-device = "cuda"
+device = "musa"
 cache_dir = "./models"
 
 # Run preference models

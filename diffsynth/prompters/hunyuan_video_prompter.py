@@ -237,7 +237,7 @@ class HunyuanVideoPrompter(BasePrompter):
                       prompt,
                       images=None,
                       positive=True,
-                      device="cuda",
+                      device="musa",
                       clip_sequence_length=77,
                       llm_sequence_length=256,
                       data_type='video',

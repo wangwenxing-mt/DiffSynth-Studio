@@ -31,7 +31,7 @@ model_manager.load_models(
     ],
     torch_dtype=torch.bfloat16, device="cpu"
 )
-pipe = StepVideoPipeline.from_model_manager(model_manager, torch_dtype=torch.bfloat16, device="cuda")
+pipe = StepVideoPipeline.from_model_manager(model_manager, torch_dtype=torch.bfloat16, device="musa")
 
 # Enable VRAM management
 # This model requires 80G VRAM.

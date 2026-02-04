@@ -190,7 +190,7 @@ class PatchMatcher:
         return nnf, err
 
     def estimate_nnf(self, source_guide, target_guide, source_style, nnf):
-        with cp.cuda.Device(self.gpu_id):
+        with cp.musa.Device(self.gpu_id):
             source_guide = self.pad_image(source_guide)
             target_guide = self.pad_image(target_guide)
             source_style = self.pad_image(source_style)
@@ -234,7 +234,7 @@ class PyramidPatchMatcher:
 
     def resample_image(self, images, level):
         height, width = self.pyramid_heights[level], self.pyramid_widths[level]
-        images_torch = torch.as_tensor(images, device='cuda', dtype=torch.float32)
+        images_torch = torch.as_tensor(images, device='musa', dtype=torch.float32)
         images_torch = images_torch.permute(0, 3, 1, 2)
         images_resample = F.interpolate(images_torch, size=(height, width), mode='area', align_corners=None)
         images_resample = images_resample.permute(0, 2, 3, 1).contiguous()
@@ -266,7 +266,7 @@ class PyramidPatchMatcher:
         # check if scale is 2
         height, width = self.pyramid_heights[level], self.pyramid_widths[level]
         if height != nnf.shape[0] * 2 or width != nnf.shape[1] * 2:
-            nnf_torch = torch.as_tensor(nnf, device='cuda', dtype=torch.float32)
+            nnf_torch = torch.as_tensor(nnf, device='musa', dtype=torch.float32)
             nnf_torch = nnf_torch.permute(0, 3, 1, 2)
             nnf_resized = F.interpolate(nnf_torch, size=(height, width), mode='bilinear', align_corners=False)
             nnf_resized = nnf_resized.permute(0, 2, 3, 1)
@@ -275,13 +275,13 @@ class PyramidPatchMatcher:
         return nnf
 
     def apply_nnf_to_image(self, nnf, image):
-        with cp.cuda.Device(self.gpu_id):
+        with cp.musa.Device(self.gpu_id):
             image = self.patch_matchers[-1].pad_image(image)
             image = self.patch_matchers[-1].apply_nnf_to_image(nnf, image)
         return image
 
     def estimate_nnf(self, source_guide, target_guide, source_style):
-        with cp.cuda.Device(self.gpu_id):
+        with cp.musa.Device(self.gpu_id):
             if not isinstance(source_guide, cp.ndarray):
                 source_guide = cp.array(source_guide, dtype=cp.float32)
             if not isinstance(target_guide, cp.ndarray):

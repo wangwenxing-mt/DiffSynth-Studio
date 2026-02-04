@@ -535,7 +535,7 @@ class STEP1TextEncoder(torch.nn.Module):
         return model
         
     @torch.no_grad
-    def forward(self, prompts, with_mask=True, max_length=None, device="cuda"):
+    def forward(self, prompts, with_mask=True, max_length=None, device="musa"):
         self.device = device
         with torch.no_grad(), torch.amp.autocast(dtype=torch.bfloat16, device_type=device):
             if type(prompts) is str:

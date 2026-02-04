@@ -5,7 +5,7 @@ from .base import VideoProcessor
 
 
 class RIFESmoother(VideoProcessor):
-    def __init__(self, model, device="cuda", scale=1.0, batch_size=4, interpolate=True):
+    def __init__(self, model, device="musa", scale=1.0, batch_size=4, interpolate=True):
         self.model = model
         self.device = device
 

@@ -14,7 +14,7 @@ from tqdm import tqdm
 
 class SDXLVideoPipeline(SDXLImagePipeline):
 
-    def __init__(self, device="cuda", torch_dtype=torch.float16, use_original_animatediff=True):
+    def __init__(self, device="musa", torch_dtype=torch.float16, use_original_animatediff=True):
         super().__init__(device=device, torch_dtype=torch_dtype)
         self.scheduler = EnhancedDDIMScheduler(beta_schedule="linear" if use_original_animatediff else "scaled_linear")
         self.prompter = SDXLPrompter()

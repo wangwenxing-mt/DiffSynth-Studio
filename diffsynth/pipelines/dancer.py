@@ -19,7 +19,7 @@ def lets_dance(
     tiled=False,
     tile_size=64,
     tile_stride=32,
-    device = "cuda",
+    device = "musa",
     vram_limit_level = 0,
 ):
     # 0. Text embedding alignment (only for video processing)
@@ -133,7 +133,7 @@ def lets_dance_xl(
     tiled=False,
     tile_size=64,
     tile_stride=32,
-    device = "cuda",
+    device = "musa",
     vram_limit_level = 0,
 ):
     # 0. Text embedding alignment (only for video processing)

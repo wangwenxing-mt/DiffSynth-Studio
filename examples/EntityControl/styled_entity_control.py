@@ -26,7 +26,7 @@ def example(pipe, seeds, example_id, global_prompt, entity_prompts):
         visualize_masks(image, masks, entity_prompts, f"styled_entity_control_example_{example_id}_mask_{seed}.png")
 
 # download and load model
-model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda", model_id_list=["FLUX.1-dev"])
+model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa", model_id_list=["FLUX.1-dev"])
 model_manager.load_lora(
     download_customized_models(
         model_id="FluxLora/merve-flux-lego-lora-dreambooth",

@@ -8,7 +8,7 @@ from diffsynth import download_models
 download_models(["Annotators:Depth"])
 pipe = FluxImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="flux1-dev.safetensors"),
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="text_encoder/model.safetensors"),
@@ -21,7 +21,7 @@ pipe = FluxImagePipeline.from_pretrained(
 image_1 = pipe(
     prompt="a beautiful Asian girl, full body, red dress, summer",
     height=1024, width=1024,
-    seed=6, rand_device="cuda",
+    seed=6, rand_device="musa",
 )
 image_1.save("image_1.jpg")
 
@@ -35,6 +35,6 @@ image_2 = pipe(
         ControlNetInput(image=image_depth, scale=0.3, processor_id="depth"),
     ],
     height=1024, width=1024,
-    seed=7, rand_device="cuda",
+    seed=7, rand_device="musa",
 )
 image_2.save("image_2.jpg")

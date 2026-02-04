@@ -79,7 +79,7 @@ class MultiControlNet(torch.nn.Module):
 
 class FluxImagePipeline(BasePipeline):
 
-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16):
+    def __init__(self, device="musa", torch_dtype=torch.bfloat16):
         super().__init__(
             device=device, torch_dtype=torch_dtype,
             height_division_factor=16, width_division_factor=16,
@@ -169,7 +169,7 @@ class FluxImagePipeline(BasePipeline):
         for lora_config in lora_configs:
             self.load_lora(module, lora_config, hotload=hotload, alpha=alpha)
         if extra_fused_lora:
-            lora_fuser = FluxLoRAFuser(device="cuda", torch_dtype=torch.bfloat16)
+            lora_fuser = FluxLoRAFuser(device="musa", torch_dtype=torch.bfloat16)
             fused_lora = lora_fuser(lora_configs)
             self.load_lora(module, state_dict=fused_lora, hotload=hotload, alpha=alpha)
 
@@ -373,7 +373,7 @@ class FluxImagePipeline(BasePipeline):
     @staticmethod
     def from_pretrained(
         torch_dtype: torch.dtype = torch.bfloat16,
-        device: Union[str, torch.device] = "cuda",
+        device: Union[str, torch.device] = "musa",
         model_configs: list[ModelConfig] = [],
         nexus_gen_processor_config: ModelConfig = ModelConfig(model_id="DiffSynth-Studio/Nexus-GenV2", origin_file_pattern="processor/"),
     ):
@@ -953,18 +953,18 @@ class FluxImageUnit_ValueControl(PipelineUnit):
 
 
 class InfinitYou(torch.nn.Module):
-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16):
+    def __init__(self, device="musa", torch_dtype=torch.bfloat16):
         super().__init__()
         from facexlib.recognition import init_recognition_model
         from insightface.app import FaceAnalysis
         self.device = device
         self.torch_dtype = torch_dtype
         insightface_root_path = 'models/ByteDance/InfiniteYou/supports/insightface'
-        self.app_640 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+        self.app_640 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['MUSAExecutionProvider', 'CPUExecutionProvider'])
         self.app_640.prepare(ctx_id=0, det_size=(640, 640))
-        self.app_320 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+        self.app_320 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['MUSAExecutionProvider', 'CPUExecutionProvider'])
         self.app_320.prepare(ctx_id=0, det_size=(320, 320))
-        self.app_160 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['CUDAExecutionProvider', 'CPUExecutionProvider'])
+        self.app_160 = FaceAnalysis(name='antelopev2', root=insightface_root_path, providers=['MUSAExecutionProvider', 'CPUExecutionProvider'])
         self.app_160.prepare(ctx_id=0, det_size=(160, 160))
         self.arcface_model = init_recognition_model('arcface', device=self.device).to(torch_dtype)
 

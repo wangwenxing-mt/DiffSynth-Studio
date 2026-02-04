@@ -47,7 +47,7 @@ class QwenImageBlockwiseMultiControlNet(torch.nn.Module):
 
 class QwenImagePipeline(BasePipeline):
 
-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16):
+    def __init__(self, device="musa", torch_dtype=torch.bfloat16):
         super().__init__(
             device=device, torch_dtype=torch_dtype,
             height_division_factor=16, width_division_factor=16,
@@ -180,11 +180,11 @@ class QwenImagePipeline(BasePipeline):
         }
         model_config = dict(
             offload_dtype=dtype,
-            offload_device="cuda",
+            offload_device="musa",
             onload_dtype=dtype,
-            onload_device="cuda",
+            onload_device="musa",
             computation_dtype=self.torch_dtype,
-            computation_device="cuda",
+            computation_device="musa",
         )
         if self.text_encoder is not None:
             enable_vram_management(self.text_encoder, module_map=module_map, module_config=model_config)
@@ -319,7 +319,7 @@ class QwenImagePipeline(BasePipeline):
     @staticmethod
     def from_pretrained(
         torch_dtype: torch.dtype = torch.bfloat16,
-        device: Union[str, torch.device] = "cuda",
+        device: Union[str, torch.device] = "musa",
         model_configs: list[ModelConfig] = [],
         tokenizer_config: ModelConfig = ModelConfig(model_id="Qwen/Qwen-Image", origin_file_pattern="tokenizer/"),
         processor_config: ModelConfig = None,

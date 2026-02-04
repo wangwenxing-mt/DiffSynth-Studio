@@ -1,5 +1,5 @@
 import torch
-torch.cuda.set_per_process_memory_fraction(1.0, 0)
+torch.musa.set_per_process_memory_fraction(1.0, 0)
 from diffsynth import ModelManager, HunyuanVideoPipeline, download_models, save_video, FlowMatchScheduler, download_customized_models
 
 
@@ -35,11 +35,11 @@ download_customized_models(
 )[0]
 model_manager.load_lora("models/lora/kxsr_walking_anim_v1-5.safetensors", lora_alpha=1.0)
 
-# The computation device is "cuda".
+# The computation device is "musa".
 pipe = HunyuanVideoPipeline.from_model_manager(
     model_manager,
     torch_dtype=torch.bfloat16,
-    device="cuda"
+    device="musa"
 )
 # This LoRA requires shift=9.0.
 pipe.scheduler = FlowMatchScheduler(shift=9.0, sigma_min=0.0, extra_one_step=True)

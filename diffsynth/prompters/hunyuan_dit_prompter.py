@@ -56,7 +56,7 @@ class HunyuanDiTPrompter(BasePrompter):
         clip_skip=1,
         clip_skip_2=1,
         positive=True,
-        device="cuda"
+        device="musa"
     ):
         prompt = self.process_prompt(prompt, positive=positive)
         

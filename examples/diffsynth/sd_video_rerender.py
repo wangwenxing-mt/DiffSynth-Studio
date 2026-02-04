@@ -19,7 +19,7 @@ download_models([
 
 # Load models
 model_manager = ModelManager(
-    torch_dtype=torch.float16, device="cuda",
+    torch_dtype=torch.float16, device="musa",
     file_path_list=[
         "models/stable_diffusion/dreamshaper_8.safetensors",
         "models/ControlNet/control_v11f1p_sd15_depth.pth",

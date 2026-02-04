@@ -1,0 +1,12 @@
+[
+    [
+	"/data/model/Wan2.1-T2V-14B/diffusion_pytorch_model-00001-of-00006.safetensors",
+	"/data/model/Wan2.1-T2V-14B/diffusion_pytorch_model-00002-of-00006.safetensors",
+	"/data/model/Wan2.1-T2V-14B/diffusion_pytorch_model-00003-of-00006.safetensors",
+	"/data/model/Wan2.1-T2V-14B/diffusion_pytorch_model-00004-of-00006.safetensors",
+	"/data/model/Wan2.1-T2V-14B/diffusion_pytorch_model-00005-of-00006.safetensors",
+	"/data/model/Wan2.1-T2V-14B/diffusion_pytorch_model-00006-of-00006.safetensors"
+    ],
+    "/data/model/Wan2.1-T2V-14B/models_t5_umt5-xxl-enc-bf16.pth",
+    "/data/model/Wan2.1-T2V-14B/Wan2.1_VAE.pth"
+]

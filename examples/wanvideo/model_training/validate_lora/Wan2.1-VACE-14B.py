@@ -6,16 +6,29 @@ from diffsynth.pipelines.wan_video_new import WanVideoPipeline, ModelConfig
 
 pipe = WanVideoPipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="cpu",
+    # model_configs=[
+    #     ModelConfig(model_id="Wan-AI/Wan2.1-VACE-14B", origin_file_pattern="diffusion_pytorch_model*.safetensors", offload_device="cpu"),
+    #     ModelConfig(model_id="Wan-AI/Wan2.1-VACE-14B", origin_file_pattern="models_t5_umt5-xxl-enc-bf16.pth", offload_device="cpu"),
+    #     ModelConfig(model_id="Wan-AI/Wan2.1-VACE-14B", origin_file_pattern="Wan2.1_VAE.pth", offload_device="cpu"),
+    # ],
     model_configs=[
-        ModelConfig(model_id="Wan-AI/Wan2.1-VACE-14B", origin_file_pattern="diffusion_pytorch_model*.safetensors", offload_device="cpu"),
-        ModelConfig(model_id="Wan-AI/Wan2.1-VACE-14B", origin_file_pattern="models_t5_umt5-xxl-enc-bf16.pth", offload_device="cpu"),
-        ModelConfig(model_id="Wan-AI/Wan2.1-VACE-14B", origin_file_pattern="Wan2.1_VAE.pth", offload_device="cpu"),
+        ModelConfig(path=["/data/model/Wan2.1-VACE-14B/diffusion_pytorch_model-00001-of-00007.safetensors",
+                          "/data/model/Wan2.1-VACE-14B/diffusion_pytorch_model-00002-of-00007.safetensors",
+                          "/data/model/Wan2.1-VACE-14B/diffusion_pytorch_model-00003-of-00007.safetensors",
+                          "/data/model/Wan2.1-VACE-14B/diffusion_pytorch_model-00004-of-00007.safetensors",
+                          "/data/model/Wan2.1-VACE-14B/diffusion_pytorch_model-00005-of-00007.safetensors",
+                          "/data/model/Wan2.1-VACE-14B/diffusion_pytorch_model-00006-of-00007.safetensors",
+                          "/data/model/Wan2.1-VACE-14B/diffusion_pytorch_model-00007-of-00007.safetensors"],
+                    offload_device="cpu"),
+        ModelConfig(path="/data/model/Wan2.1-VACE-14B/models_t5_umt5-xxl-enc-bf16.pth", offload_device="cpu"),
+        ModelConfig(path="/data/model/Wan2.1-VACE-14B/Wan2.1_VAE.pth", offload_device="cpu"),
     ],
 )
+# breakpoint()
 pipe.load_lora(pipe.vace, "models/train/Wan2.1-VACE-14B_lora/epoch-4.safetensors", alpha=1)
+pipe.to("musa")
 pipe.enable_vram_management()
-
 video = VideoData("data/example_video_dataset/video1_softedge.mp4", height=480, width=832)
 video = [video[i] for i in range(17)]
 reference_image = VideoData("data/example_video_dataset/video1.mp4", height=480, width=832)[0]

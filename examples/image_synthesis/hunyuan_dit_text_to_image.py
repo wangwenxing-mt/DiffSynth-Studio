@@ -10,7 +10,7 @@ import torch
 download_models(["HunyuanDiT"])
 
 # Load models
-model_manager = ModelManager(torch_dtype=torch.float16, device="cuda")
+model_manager = ModelManager(torch_dtype=torch.float16, device="musa")
 model_manager.load_models([
     "models/HunyuanDiT/t2i/clip_text_encoder/pytorch_model.bin",
     "models/HunyuanDiT/t2i/mt5/pytorch_model.bin",

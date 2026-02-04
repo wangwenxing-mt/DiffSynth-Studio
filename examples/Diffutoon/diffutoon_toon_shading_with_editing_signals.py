@@ -33,7 +33,7 @@ config_stage_1 = {
             "models/ControlNet/control_v11f1p_sd15_depth.pth"
         ],
         "textual_inversion_folder": "models/textual_inversion",
-        "device": "cuda",
+        "device": "musa",
         "lora_alphas": [],
         "controlnet_units": [
             {
@@ -119,7 +119,7 @@ config_stage_2 = {
             "models/ControlNet/control_v11p_sd15_lineart.pth"
         ],
         "textual_inversion_folder": "models/textual_inversion",
-        "device": "cuda",
+        "device": "musa",
         "lora_alphas": [],
         "controlnet_units": [
             {

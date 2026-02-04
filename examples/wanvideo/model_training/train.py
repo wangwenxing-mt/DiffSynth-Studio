@@ -25,7 +25,6 @@ class WanTrainingModule(DiffusionTrainingModule):
         if audio_processor_config is not None:
             audio_processor_config = ModelConfig(model_id=audio_processor_config.split(":")[0], origin_file_pattern=audio_processor_config.split(":")[1])
         self.pipe = WanVideoPipeline.from_pretrained(torch_dtype=torch.bfloat16, device="cpu", model_configs=model_configs, audio_processor_config=audio_processor_config)
-        
         # Training mode
         self.switch_pipe_to_training_mode(
             self.pipe, trainable_models,

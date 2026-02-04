@@ -57,7 +57,7 @@ class FluxPrompter(BasePrompter):
         self,
         prompt,
         positive=True,
-        device="cuda",
+        device="musa",
         t5_sequence_length=512,
     ):
         prompt = self.process_prompt(prompt, positive=positive)

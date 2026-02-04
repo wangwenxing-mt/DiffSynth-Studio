@@ -6,7 +6,7 @@ lora_path = download_customized_models(
     origin_file_path="merged_lora.safetensors",
     local_dir="models/lora"
 )[0]
-model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda", model_id_list=["FLUX.1-dev"])
+model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa", model_id_list=["FLUX.1-dev"])
 model_manager.load_lora(lora_path, lora_alpha=1.0)
 pipe = FluxImagePipeline.from_model_manager(model_manager)
 

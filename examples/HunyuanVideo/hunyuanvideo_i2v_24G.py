@@ -26,10 +26,10 @@ model_manager.load_models(
     torch_dtype=torch.float16,
     device="cpu"
 )
-# The computation device is "cuda".
+# The computation device is "musa".
 pipe = HunyuanVideoPipeline.from_model_manager(model_manager,
                                                torch_dtype=torch.bfloat16,
-                                               device="cuda",
+                                               device="musa",
                                                enable_vram_management=True)
 
 dataset_snapshot_download(dataset_id="DiffSynth-Studio/examples_in_diffsynth",

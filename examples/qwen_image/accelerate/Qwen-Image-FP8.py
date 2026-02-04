@@ -6,7 +6,7 @@ import torch
 
 pipe = QwenImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="Qwen/Qwen-Image", origin_file_pattern="transformer/diffusion_pytorch_model*.safetensors", offload_dtype=torch.float8_e4m3fn),
         ModelConfig(model_id="Qwen/Qwen-Image", origin_file_pattern="text_encoder/model*.safetensors"),
@@ -22,11 +22,11 @@ enable_vram_management(
     },
     module_config = dict(
         offload_dtype=torch.bfloat16,
-        offload_device="cuda",
+        offload_device="musa",
         onload_dtype=torch.bfloat16,
-        onload_device="cuda",
+        onload_device="musa",
         computation_dtype=torch.bfloat16,
-        computation_device="cuda",
+        computation_device="musa",
     ),
     vram_limit=None,
 )
@@ -37,11 +37,11 @@ enable_vram_management(
     },
     module_config = dict(
         offload_dtype=torch.float8_e4m3fn,
-        offload_device="cuda",
+        offload_device="musa",
         onload_dtype=torch.float8_e4m3fn,
-        onload_device="cuda",
+        onload_device="musa",
         computation_dtype=torch.float8_e4m3fn,
-        computation_device="cuda",
+        computation_device="musa",
     ),
     vram_limit=None,
 )

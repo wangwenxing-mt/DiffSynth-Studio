@@ -99,12 +99,12 @@ class W8A16Linear(torch.autograd.Function):
 
 
 def compress_int4_weight(weight: torch.Tensor):  # (n, m)
-    with torch.cuda.device(weight.device):
+    with torch.musa.device(weight.device):
         n, m = weight.size(0), weight.size(1)
         assert m % 2 == 0
         m = m // 2
-        out = torch.empty(n, m, dtype=torch.int8, device="cuda")
-        stream = torch.cuda.current_stream()
+        out = torch.empty(n, m, dtype=torch.int8, device="musa")
+        stream = torch.musa.current_stream()
 
         gridDim = (n, 1, 1)
         blockDim = (min(round_up(m, 32), 1024), 1, 1)
@@ -131,10 +131,10 @@ def extract_weight_to_half(weight: torch.Tensor, scale_list: torch.Tensor, sourc
     else:
         assert False, "Unsupported bit-width"
 
-    with torch.cuda.device(weight.device):
+    with torch.musa.device(weight.device):
         n, m = weight.size(0), weight.size(1)
-        out = torch.empty(n, m * (8 // source_bit_width), dtype=scale_list.dtype, device="cuda")
-        stream = torch.cuda.current_stream()
+        out = torch.empty(n, m * (8 // source_bit_width), dtype=scale_list.dtype, device="musa")
+        stream = torch.musa.current_stream()
 
         gridDim = (n, 1, 1)
         blockDim = (min(round_up(m, 32), 1024), 1, 1)
@@ -156,11 +156,11 @@ def extract_weight_to_half(weight: torch.Tensor, scale_list: torch.Tensor, sourc
 
 
 class QuantizedLinear(torch.nn.Module):
-    def __init__(self, weight_bit_width: int, weight, bias=None, device="cuda", dtype=None, empty_init=False):
+    def __init__(self, weight_bit_width: int, weight, bias=None, device="musa", dtype=None, empty_init=False):
         super().__init__()
-        weight = weight.to(device)  # ensure the weight is on the cuda device
+        weight = weight.to(device)  # ensure the weight is on the musa device
         assert str(weight.device).startswith(
-            'cuda'), 'The weights that need to be quantified should be on the CUDA device'
+            'musa'), 'The weights that need to be quantified should be on the MUSA device'
         self.weight_bit_width = weight_bit_width
         shape = weight.shape
 

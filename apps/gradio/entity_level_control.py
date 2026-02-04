@@ -159,7 +159,7 @@ def load_model(model_type='FLUX', model_path='FLUX.1-dev'):
     if model_key in model_dict:
         return model_dict[model_key]
     model_path = os.path.join(config["model_config"][model_type]["model_folder"], model_path)
-    model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda", model_id_list=["FLUX.1-dev"])
+    model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa", model_id_list=["FLUX.1-dev"])
     model_manager.load_lora(
         download_customized_models(
             model_id="DiffSynth-Studio/Eligen",

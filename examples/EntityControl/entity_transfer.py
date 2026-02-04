@@ -6,7 +6,7 @@ import torch
 
 
 def build_pipeline():
-    model_manager = ModelManager(torch_dtype=torch.bfloat16, device="cuda", model_id_list=["FLUX.1-dev"])
+    model_manager = ModelManager(torch_dtype=torch.bfloat16, device="musa", model_id_list=["FLUX.1-dev"])
     model_manager.load_lora(
         download_customized_models(
             model_id="DiffSynth-Studio/Eligen",

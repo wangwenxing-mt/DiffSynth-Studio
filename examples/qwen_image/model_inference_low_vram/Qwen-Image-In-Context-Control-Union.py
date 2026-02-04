@@ -9,7 +9,7 @@ snapshot_download("lllyasviel/Annotators", local_dir="models/Annotators", allow_
 
 pipe = QwenImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="Qwen/Qwen-Image", origin_file_pattern="transformer/diffusion_pytorch_model*.safetensors", offload_dtype=torch.float8_e4m3fn),
         ModelConfig(model_id="Qwen/Qwen-Image", origin_file_pattern="text_encoder/model*.safetensors", offload_dtype=torch.float8_e4m3fn),
@@ -25,7 +25,7 @@ dataset_snapshot_download(dataset_id="DiffSynth-Studio/examples_in_diffsynth", l
 origin_image = Image.open("data/examples/qwen-image-context-control/image.jpg").resize((1024, 1024))
 annotator_ids = ['openpose', 'canny', 'depth', 'lineart', 'softedge', 'normal']
 for annotator_id in annotator_ids:
-    annotator = Annotator(processor_id=annotator_id, device="cuda")
+    annotator = Annotator(processor_id=annotator_id, device="musa")
     control_image = annotator(origin_image)
     control_image.save(f"{annotator.processor_id}.png")
 

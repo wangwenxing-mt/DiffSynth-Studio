@@ -5,7 +5,7 @@ def run_task(scripts, thread_id, thread_num):
     for script_id, script in enumerate(scripts):
         if script_id % thread_num == thread_id:
             log_file_name = script.replace("/", "_") + ".txt"
-            cmd = f"CUDA_VISIBLE_DEVICES={thread_id} bash {script} > data/log/{log_file_name} 2>&1"
+            cmd = f"MUSA_VISIBLE_DEVICES={thread_id} bash {script} > data/log/{log_file_name} 2>&1"
             os.makedirs("data/log", exist_ok=True)
             print(cmd, flush=True)
             os.system(cmd)

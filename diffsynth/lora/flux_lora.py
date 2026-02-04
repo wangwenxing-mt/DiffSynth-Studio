@@ -281,7 +281,7 @@ class FluxLoraPatcherStateDictConverter:
 
 
 class FluxLoRAFuser:
-    def __init__(self, device="cuda", torch_dtype=torch.bfloat16):
+    def __init__(self, device="musa", torch_dtype=torch.bfloat16):
         self.device = device
         self.torch_dtype = torch_dtype
         

@@ -60,7 +60,7 @@ class SDPrompter(BasePrompter):
         self.add_textual_inversions_to_tokenizer(self.textual_inversion_dict, self.tokenizer)
 
 
-    def encode_prompt(self, prompt, clip_skip=1, device="cuda", positive=True):
+    def encode_prompt(self, prompt, clip_skip=1, device="musa", positive=True):
         prompt = self.process_prompt(prompt, positive=positive)
         for keyword in self.keyword_dict:
             if keyword in prompt:

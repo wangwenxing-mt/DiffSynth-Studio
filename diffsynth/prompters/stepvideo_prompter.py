@@ -44,7 +44,7 @@ class StepVideoPrompter(BasePrompter):
     def encode_prompt(self,
                       prompt,
                       positive=True,
-                      device="cuda"):
+                      device="musa"):
 
         prompt = self.process_prompt(prompt, positive=positive)
 

@@ -4,7 +4,7 @@ from diffsynth.pipelines.flux_image_new import FluxImagePipeline, ModelConfig, C
 
 pipe = FluxImagePipeline.from_pretrained(
     torch_dtype=torch.bfloat16,
-    device="cuda",
+    device="musa",
     model_configs=[
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="flux1-dev.safetensors"),
         ModelConfig(model_id="black-forest-labs/FLUX.1-dev", origin_file_pattern="text_encoder/model.safetensors"),
@@ -17,7 +17,7 @@ pipe = FluxImagePipeline.from_pretrained(
 image_1 = pipe(
     prompt="a photo of a cat, highly detailed",
     height=768, width=768,
-    seed=0, rand_device="cuda",
+    seed=0, rand_device="musa",
 )
 image_1.save("image_1.jpg")
 
@@ -28,6 +28,6 @@ image_2 = pipe(
     input_image=image_1,
     denoising_strength=0.99,
     height=2048, width=2048, tiled=True,
-    seed=1, rand_device="cuda",
+    seed=1, rand_device="musa",
 )
 image_2.save("image_2.jpg")

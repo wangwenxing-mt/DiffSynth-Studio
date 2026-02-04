@@ -26,7 +26,7 @@ def lets_dance_with_long_video(
     tiled=False,
     tile_size=64,
     tile_stride=32,
-    device="cuda",
+    device="musa",
     animatediff_batch_size=16,
     animatediff_stride=8,
 ):
@@ -67,7 +67,7 @@ def lets_dance_with_long_video(
 
 class SDVideoPipeline(SDImagePipeline):
 
-    def __init__(self, device="cuda", torch_dtype=torch.float16, use_original_animatediff=True):
+    def __init__(self, device="musa", torch_dtype=torch.float16, use_original_animatediff=True):
         super().__init__(device=device, torch_dtype=torch_dtype)
         self.scheduler = EnhancedDDIMScheduler(beta_schedule="linear" if use_original_animatediff else "scaled_linear")
         self.prompter = SDPrompter()

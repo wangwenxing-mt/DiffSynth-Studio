@@ -13,7 +13,7 @@ from tqdm import tqdm
 
 class SDImagePipeline(BasePipeline):
 
-    def __init__(self, device="cuda", torch_dtype=torch.float16):
+    def __init__(self, device="musa", torch_dtype=torch.float16):
         super().__init__(device=device, torch_dtype=torch_dtype)
         self.scheduler = EnhancedDDIMScheduler()
         self.prompter = SDPrompter()

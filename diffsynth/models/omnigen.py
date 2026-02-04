@@ -26,7 +26,7 @@ class Phi3Transformer(Phi3Model):
     """
     def prefetch_layer(self, layer_idx: int, device: torch.device):
         "Starts prefetching the next layer cache"
-        with torch.cuda.stream(self.prefetch_stream):
+        with torch.musa.stream(self.prefetch_stream):
             # Prefetch next layer tensors to GPU
             for name, param in self.layers[layer_idx].named_parameters():
                 param.data = param.data.to(device, non_blocking=True)
@@ -40,14 +40,14 @@ class Phi3Transformer(Phi3Model):
     def get_offlaod_layer(self, layer_idx: int, device: torch.device):
         # init stream
         if not hasattr(self, "prefetch_stream"):
-            self.prefetch_stream = torch.cuda.Stream()
+            self.prefetch_stream = torch.musa.Stream()
 
         # delete previous layer
-        torch.cuda.current_stream().synchronize()
+        torch.musa.current_stream().synchronize()
         self.evict_previous_layer(layer_idx)
         
         # make sure the current layer is ready
-        torch.cuda.synchronize(self.prefetch_stream)
+        torch.musa.synchronize(self.prefetch_stream)
 
         # load next layer
         self.prefetch_layer((layer_idx + 1) % len(self.layers), device)
